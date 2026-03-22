@@ -38,7 +38,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.Function;
 import java.util.regex.Matcher;
@@ -66,7 +65,6 @@ import net.runelite.api.events.NpcSpawned;
 import net.runelite.api.events.VarbitChanged;
 import net.runelite.api.gameval.DBTableID;
 import net.runelite.api.gameval.ItemID;
-import net.runelite.api.gameval.NpcID;
 import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.gameval.VarbitID;
 import net.runelite.api.widgets.Widget;
@@ -110,15 +108,6 @@ public class SlayerPlugin extends Plugin
 
 	// Task streak
 	private static final int KRYSTILIA_SLAYER_MASTER = 7;
-
-	// NPCs that should never be highlighted as slayer targets
-	private static final Set<Integer> EXCLUDED_NPC_IDS = Set.of(
-		NpcID.SAILING_PYGMY_KRAKEN,
-		NpcID.SAILING_SPINED_KRAKEN,
-		NpcID.SAILING_ARMOURED_KRAKEN,
-		NpcID.SAILING_VAMPYRE_KRAKEN,
-		NpcID.SAILING_VEILED_KRAKEN
-	);
 
 	@Inject
 	private Client client;
@@ -561,7 +550,7 @@ public class SlayerPlugin extends Plugin
 			return false;
 		}
 
-		if (EXCLUDED_NPC_IDS.contains(npc.getId()))
+		if (client.getVarbitValue(VarbitID.SAILING_TRANSMIT_IS_AT_SEA) == 1)
 		{
 			return false;
 		}
