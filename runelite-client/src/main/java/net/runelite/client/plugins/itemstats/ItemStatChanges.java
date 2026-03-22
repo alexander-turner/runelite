@@ -394,7 +394,7 @@ public class ItemStatChanges
 		add(boost(MAGIC, perc(.10, 4)), ItemID.SATURATED_HEART);
 		add(combo(boost(ATTACK, 2), boost(STRENGTH, 1), heal(PRAYER, 1), heal(DEFENCE, -1)), ItemID.JANGERBERRIES);
 		add(new CaveNightshade(), ItemID.NIGHTSHADE);
-		add(combo(food(15), heal(PRAYER, perc(.25, 0)), staminaPot), ItemID.DT2_SCAR_MAZE_STAMINA);
+		add(combo(food(15), heal(PRAYER, perc(.25, 0)), staminaPot), ItemID.DT2_SCAR_MAZE_STAMINA, ItemID.DT2_GHORROCK_RATIONS);
 		add(new DwarvenRockCake(), ItemID.HUNDRED_DWARF_COOL_ROCKCAKE);
 		add(new LocatorOrb(), ItemID.DS2_ORB);
 
